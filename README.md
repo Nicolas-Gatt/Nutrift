@@ -8,13 +8,6 @@ A aplicação possui uma interface intuitiva e organizada, com um Dashboard que 
 
 ---
 
-## 👥 Integrantes
-
-- Renata de Souza Barros da Silveira
-- Nicolas Gatti Alves Lino
-
----
-
 ## 🛠️ Tecnologias Utilizadas
 
 ### Backend
