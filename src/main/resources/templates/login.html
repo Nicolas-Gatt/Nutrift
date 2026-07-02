@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriFit — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/auth.css" th:href="@{/auth.css}" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="auth-body">
+  <div class="auth-container">
+    <div class="auth-header">
+      <div class="auth-logo">
+        <i data-lucide="activity"></i>
+      </div>
+      <h1 class="auth-title">NutriFit</h1>
+      <p class="auth-subtitle">Entre na sua conta para acompanhar seu progresso</p>
+    </div>
+
+    <!-- Alerta de Erro -->
+    <div th:if="${error}" class="alert-danger">
+      <i data-lucide="alert-circle" style="flex-shrink: 0;"></i>
+      <span th:text="${error}">E-mail ou senha inválidos.</span>
+    </div>
+
+    <form th:action="@{/login}" method="post" class="auth-form" id="loginForm">
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" th:value="${email}" placeholder="seu-email@exemplo.com" required autocomplete="email">
+      </div>
+
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" placeholder="Sua senha secreta" required autocomplete="current-password">
+        <span class="error-msg" id="senha-warning" style="display: none; margin-top: 4px; color: #C97A3D; font-weight: 500; align-items: center; gap: 4px;">
+          <i data-lucide="alert-triangle" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle;"></i>
+          A senha deve ter no mínimo 6 dígitos.
+        </span>
+      </div>
+
+      <button type="submit" class="auth-btn">
+        <i data-lucide="log-in"></i> Entrar
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <span>Não tem uma conta? <a th:href="@{/cadastro}">Cadastre-se</a></span>
+    </div>
+
+    <div class="admin-shortcut">
+      <p>Modo de Demonstração / Testes</p>
+      <button type="button" class="admin-shortcut-btn" onclick="preencherAdmin()">
+        <i data-lucide="shield-check" style="width: 14px; height: 14px; vertical-align: middle;"></i> Acessar como Administrador
+      </button>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    function preencherAdmin() {
+      const emailInput = document.getElementById('email');
+      const senhaInput = document.getElementById('senha');
+      const warning = document.getElementById('senha-warning');
+      
+      if (emailInput) emailInput.value = 'admin@nutrifit.com';
+      if (senhaInput) {
+        senhaInput.value = '123456';
+        senhaInput.style.borderColor = '';
+      }
+      if (warning) warning.style.display = 'none';
+      
+      // Submete automaticamente após preencher
+      document.getElementById('loginForm').submit();
+    }
+
+    const senhaInput = document.getElementById('senha');
+    const warning = document.getElementById('senha-warning');
+    const loginForm = document.getElementById('loginForm');
+
+    function validarSenha() {
+      if (senhaInput.value.length > 0 && senhaInput.value.length < 6) {
+        warning.style.display = 'inline-flex';
+        senhaInput.style.borderColor = '#C97A3D';
+        return false;
+      } else {
+        warning.style.display = 'none';
+        senhaInput.style.borderColor = '';
+        return true;
+      }
+    }
+
+    if (senhaInput && warning && loginForm) {
+      senhaInput.addEventListener('input', validarSenha);
+      
+      loginForm.addEventListener('submit', function(e) {
+        if (!validarSenha()) {
+          e.preventDefault();
+          senhaInput.focus();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

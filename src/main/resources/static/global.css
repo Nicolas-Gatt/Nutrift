@@ -1,0 +1,350 @@
+:root {
+  --green-dark: #314437;
+  --green-light: #C8D7BE;
+  --beige: #F3E3D3;
+  --orange: #C97A3D;
+  --white: #FFFFFF;
+  --gray-50: #F7F7F7;
+  --gray-200: #ECECEC;
+  --text: #1F2421;
+  --muted: #6B7570;
+  --shadow-sm: 0 1px 2px rgba(31, 36, 33, 0.04);
+  --shadow-md: 0 4px 16px rgba(31, 36, 33, 0.06);
+  --radius: 16px;
+}
+
+/* Reset e Configurações Base */
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+html, body { 
+  height: 100%; 
+}
+
+body {
+  font-family: "Poppins", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--white); 
+  color: var(--text);
+  font-size: 14px; 
+  line-height: 1.5; 
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { 
+  font-family: inherit; 
+}
+
+button {
+  cursor: pointer; 
+  border: none; 
+  background: none; 
+  color: inherit; 
+}
+
+i[data-lucide], svg { 
+  width: 20px; 
+  height: 20px; 
+  display: inline-block; 
+  stroke-width: 2;
+}
+
+.app { 
+  display: flex; 
+  min-height: 100vh; 
+}
+
+/* Sidebar Compartilhada */
+.sidebar {
+  width: 260px; 
+  flex-shrink: 0; 
+  background: var(--white);
+  border-right: 1px solid var(--gray-200);
+  padding: 28px 18px; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 8px;
+  position: sticky; 
+  top: 0; 
+  height: 100vh;
+}
+
+.logo { 
+  display: flex; 
+  align-items: center; 
+  gap: 12px; 
+  padding: 4px 10px 28px; 
+}
+
+.logo-mark { 
+  width: 38px; 
+  height: 38px; 
+  border-radius: 12px; 
+  background: var(--green-dark); 
+  color: var(--white); 
+  display: grid; 
+  place-items: center; 
+}
+
+.logo-text { 
+  font-weight: 700; 
+  font-size: 18px; 
+  color: var(--green-dark); 
+  letter-spacing: -0.01em; 
+}
+
+.menu { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 4px; 
+  flex: 1; 
+}
+
+.menu-item {
+  display: flex; 
+  align-items: center; 
+  gap: 12px;
+  padding: 11px 14px; 
+  border-radius: 12px;
+  color: var(--muted); 
+  text-decoration: none;
+  font-weight: 500; 
+  font-size: 14px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.menu-item i { 
+  width: 18px; 
+  height: 18px; 
+}
+
+.menu-item:hover { 
+  background: var(--gray-50); 
+  color: var(--green-dark); 
+}
+
+.menu-item.active { 
+  background: var(--green-dark); 
+  color: var(--white); 
+  box-shadow: var(--shadow-sm); 
+}
+
+.menu-item.logout { 
+  margin-top: auto; 
+  border-top: 1px solid var(--gray-200); 
+  border-radius: 0; 
+  padding-top: 18px; 
+}
+
+.menu-item.logout:hover { 
+  background: transparent; 
+  color: var(--orange); 
+}
+
+/* Layout Principal e Topbar/Header */
+.main { 
+  flex: 1; 
+  padding: 32px 40px 48px; 
+  background: var(--white); 
+  min-width: 0; 
+}
+
+.topbar { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 28px; 
+  gap: 16px; 
+}
+
+.topbar h1 { 
+  font-size: 22px; 
+  font-weight: 600; 
+  color: var(--green-dark); 
+  letter-spacing: -0.02em; 
+}
+
+.subtitle { 
+  color: var(--muted); 
+  font-size: 13px; 
+  margin-top: 2px; 
+}
+
+.user { 
+  display: flex; 
+  align-items: center; 
+  gap: 16px; 
+}
+
+.avatar { 
+  width: 42px; 
+  height: 42px; 
+  border-radius: 50%; 
+  background: var(--green-light); 
+  color: var(--green-dark); 
+  display: grid; 
+  place-items: center; 
+  font-weight: 600; 
+  font-size: 13px; 
+}
+
+/* Cards Genéricos */
+.card { 
+  background: var(--white); 
+  border: 1px solid var(--gray-200);
+  border-radius: 20px; 
+  padding: 24px; 
+  margin-bottom: 24px; 
+}
+
+.card-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: flex-start; 
+  margin-bottom: 20px; 
+  gap: 16px; 
+  flex-wrap: wrap; 
+}
+
+.card-header h2 { 
+  font-size: 20px; 
+  font-weight: 600; 
+  color: var(--green-dark); 
+}
+
+/* Botões Globais */
+.btn-primary {
+  display: inline-flex; 
+  align-items: center; 
+  gap: 8px;
+  background: var(--orange); 
+  color: var(--white);
+  padding: 10px 16px; 
+  border-radius: 12px;
+  font-size: 13px; 
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(201, 122, 61, 0.25);
+  transition: filter 0.15s;
+}
+
+.btn-primary:hover { 
+  filter: brightness(0.96); 
+}
+
+.btn-ghost {
+  display: inline-flex; 
+  align-items: center; 
+  gap: 6px;
+  background: transparent; 
+  color: var(--green-dark);
+  border: 1px solid var(--gray-200);
+  padding: 8px 14px; 
+  border-radius: 10px;
+  font-size: 12.5px; 
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-ghost:hover { 
+  background: var(--gray-50); 
+  border-color: var(--green-dark); 
+}
+
+/* Estrutura Compartilhada do Grid do Planejador Semanal */
+.planner-grid { 
+  display: grid; 
+  grid-template-columns: repeat(7, minmax(0, 1fr)); 
+  gap: 12px; 
+}
+
+.day-col { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 10px; 
+  min-width: 0; 
+}
+
+.day-head { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: baseline; 
+  padding: 10px 12px; 
+  background: var(--green-light); 
+  color: var(--green-dark); 
+  border-radius: 10px; 
+  font-weight: 600; 
+  font-size: 13px; 
+}
+
+.day-head span { 
+  font-size: 11px; 
+  color: var(--green-dark); 
+  opacity: 0.65; 
+  font-weight: 500; 
+  margin-left: 4px;
+}
+
+.meal { 
+  background: var(--gray-50); 
+  border-radius: 12px; 
+  padding: 12px; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 6px; 
+  min-height: 96px; 
+  transition: background 0.15s; 
+  border: 1px solid transparent;
+}
+
+.meal:hover { 
+  background: #F0F0F0; 
+}
+
+.meal-top { 
+  display: flex; 
+  align-items: center; 
+  gap: 6px; 
+  font-size: 11px; 
+  color: var(--muted); 
+  font-weight: 500; 
+  text-transform: uppercase; 
+  letter-spacing: 0.04em; 
+}
+
+.meal-ico { 
+  font-size: 14px; 
+}
+
+.meal p { 
+  font-size: 13px; 
+  color: var(--text); 
+  font-weight: 500; 
+  line-height: 1.35; 
+  flex: 1; 
+}
+
+.meal.empty { 
+  background: var(--white) !important; 
+  border: 1px dashed var(--gray-200) !important; 
+}
+
+/* Responsividade Global Básica */
+@media (max-width: 1280px) {
+  .planner-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 900px) {
+  .sidebar { width: 80px; padding: 24px 12px; }
+  .logo-text, .menu-item span { display: none; }
+  .menu-item { justify-content: center; padding: 12px; }
+  .main { padding: 24px; }
+}
+@media (max-width: 720px) {
+  .planner-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .planner-grid { grid-template-columns: 1fr; }
+  .main { padding: 18px; }
+}

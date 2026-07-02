@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriFit — Editar Perfil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style/global.css" th:href="@{/global.css}" />
+  <link rel="stylesheet" href="../style/refeicoes.css" th:href="@{/refeicoes.css}" />
+  <link rel="stylesheet" href="../style/usuarios.css" th:href="@{/usuarios.css}" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .menu-item.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+    .profile-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .profile-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--green-light);
+      color: var(--green-dark);
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      font-weight: 700;
+      border: 4px solid var(--gray-200);
+    }
+    .profile-name {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+    .profile-email {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: -10px;
+    }
+    .profile-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      margin-top: 16px;
+      border-top: 1px solid var(--gray-200);
+      padding-top: 16px;
+    }
+    .profile-stat-item {
+      padding: 8px;
+      background: var(--gray-50);
+      border-radius: 12px;
+    }
+    .profile-stat-val {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+    .profile-stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-mark">
+          <i data-lucide="activity"></i>
+        </div>
+        <span class="logo-text">NutriFit</span>
+      </div>
+
+      <nav class="menu">
+        <a th:href="${param.novo} ? '#' : @{/(userId=${usuario != null ? usuario.id : ''})}" class="menu-item" th:classappend="${param.novo} ? 'disabled' : ''">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+        <a th:href="${param.novo} ? '#' : @{/refeicoes(userId=${usuario != null ? usuario.id : ''})}" class="menu-item" th:classappend="${param.novo} ? 'disabled' : ''">
+          <i data-lucide="utensils"></i>
+          <span>Refeições</span>
+        </a>
+        <a th:href="${param.novo} ? '#' : @{/agendamentos(userId=${usuario != null ? usuario.id : ''})}" class="menu-item" th:classappend="${param.novo} ? 'disabled' : ''">
+          <i data-lucide="calendar"></i>
+          <span>Agendamentos</span>
+        </a>
+        <a th:href="${param.novo} ? '#' : @{/treinos(userId=${usuario != null ? usuario.id : ''})}" class="menu-item" th:classappend="${param.novo} ? 'disabled' : ''">
+          <i data-lucide="dumbbell"></i>
+          <span>Treinos</span>
+        </a>
+        <a th:href="${param.novo} ? '#' : @{/metas(userId=${usuario != null ? usuario.id : ''})}" class="menu-item" th:classappend="${param.novo} ? 'disabled' : ''">
+          <i data-lucide="target"></i>
+          <span>Metas</span>
+        </a>
+        <a href="/logout" class="menu-item logout">
+          <i data-lucide="log-out"></i>
+          <span>Sair</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Editar Perfil</h1>
+          <p class="subtitle">Personalize suas metas de saúde e informações pessoais.</p>
+        </div>
+        <div class="user">
+          <a th:href="@{/(userId=${usuario != null ? usuario.id : ''})}" class="avatar" title="Voltar ao Dashboard" th:text="${usuario.nome != null ? #strings.substring(usuario.nome,0,1) : 'U'}">U</a>
+        </div>
+      </header>
+
+      <div class="usuarios-layout">
+        <!-- Coluna 1: Visualização do Perfil Atual -->
+        <div class="profile-card">
+          <div class="profile-avatar" th:text="${usuario.nome != null ? #strings.substring(usuario.nome,0,1) : 'U'}">M</div>
+          <div class="profile-name" th:text="${usuario.nome}">Mariana Silva</div>
+          <div class="profile-email" th:text="${usuario.email}">mariana@email.com</div>
+          
+          <div class="profile-stats-grid">
+            <div class="profile-stat-item">
+              <div class="profile-stat-val" th:text="${usuario.pesoAtual != null ? usuario.pesoAtual + ' kg' : 'N/A'}">65.5 kg</div>
+              <div class="profile-stat-lbl">Peso Atual</div>
+            </div>
+            <div class="profile-stat-item">
+              <div class="profile-stat-val" th:text="${usuario.altura != null ? usuario.altura + ' m' : 'N/A'}">1.68 m</div>
+              <div class="profile-stat-lbl">Altura</div>
+            </div>
+            <div class="profile-stat-item">
+              <div class="profile-stat-val" th:text="${usuario.pesoMeta != null ? usuario.pesoMeta + ' kg' : 'N/A'}">60.0 kg</div>
+              <div class="profile-stat-lbl">Peso Meta</div>
+            </div>
+            <div class="profile-stat-item">
+              <div class="profile-stat-val" th:text="${usuario.metaCalorias != null ? usuario.metaCalorias + ' kcal' : 'N/A'}">2000 kcal</div>
+              <div class="profile-stat-lbl">Meta Calorias</div>
+            </div>
+            <div class="profile-stat-item" style="grid-column: span 2;">
+              <div class="profile-stat-val" th:text="${usuario.metaAgua != null ? usuario.metaAgua + ' ml' : 'N/A'}">2000 ml</div>
+              <div class="profile-stat-lbl">Meta de Água Diária</div>
+            </div>
+          </div>
+          
+          <a th:if="${param.novo == null}" th:href="@{/(userId=${usuario.id})}" class="btn-ghost" style="margin-top: 12px; width: 100%; justify-content: center;">
+            <i data-lucide="arrow-left"></i> Voltar ao Dashboard
+          </a>
+          <a th:href="@{/usuarios/deletar/{id}(id=${usuario.id})}" class="btn-ghost" style="margin-top: 8px; width: 100%; justify-content: center; color: #B0432A; border-color: #B0432A;" onclick="return confirm('Tem certeza que deseja excluir permanentemente este perfil?');">
+            <i data-lucide="trash-2"></i> Excluir Perfil
+          </a>
+        </div>
+
+        <!-- Coluna 2: Formulário de Edição -->
+        <div class="card form-card">
+          <!-- Alerta para novos cadastros -->
+          <div th:if="${param.novo}" style="margin-bottom: 24px; padding: 16px; border-radius: 12px; background: #EBF3F0; border: 1px solid var(--green-light); color: var(--green-dark); display: flex; align-items: center; gap: 12px; font-weight: 500; text-align: left;">
+            <i data-lucide="sparkles" style="color: var(--orange); flex-shrink: 0; width: 24px; height: 24px;"></i>
+            <span>
+              <strong>Seja bem-vindo(a) ao NutriFit!</strong> Para começar a usar a plataforma, por favor preencha suas informações físicas e metas de saúde obrigatórias abaixo.
+            </span>
+          </div>
+
+          <h2>Informações e Metas do Perfil</h2>
+          <form th:action="@{/usuarios/editar/{id}(id=${usuario.id})}" th:object="${usuario}" method="post" class="user-form">
+            <!-- Mensagem de erro global caso exista -->
+            <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger">
+              <p th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
+            </div>
+            
+            <!-- Campo oculto para manter a senha e o id do usuário sem sofrer validações indesejadas -->
+            <input type="hidden" th:field="*{id}" />
+            <input type="hidden" th:field="*{senha}" />
+            <input type="hidden" th:field="*{tipoUsuario}" />
+
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="nome">Nome Completo *</label>
+                <input type="text" id="nome" th:field="*{nome}" placeholder="Ex: Mariana Silva" required />
+                <span class="error-msg" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="email">E-mail *</label>
+                <input type="email" id="email" th:field="*{email}" placeholder="Ex: mariana@email.com" required />
+                <span class="error-msg" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="telefone">Telefone</label>
+                <input type="text" id="telefone" th:field="*{telefone}" placeholder="Ex: (11) 99999-8888" />
+                <span class="error-msg" th:if="${#fields.hasErrors('telefone')}" th:errors="*{telefone}"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="dataNascimento">Data de Nascimento</label>
+                <input type="date" id="dataNascimento" th:field="*{dataNascimento}" />
+                <span class="error-msg" th:if="${#fields.hasErrors('dataNascimento')}" th:errors="*{dataNascimento}"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="plano">Plano</label>
+                <select id="plano" th:field="*{plano}">
+                  <option value="Basic">Basic</option>
+                  <option value="Premium">Premium</option>
+                  <option value="Familiar">Familiar</option>
+                </select>
+                <span class="error-msg" th:if="${#fields.hasErrors('plano')}" th:errors="*{plano}"></span>
+              </div>
+
+              <!-- Informações Interessantes e Físicas -->
+              <div class="form-group">
+                <label for="pesoAtual">Peso Atual (kg) <span th:if="${param.novo}" style="color: #B0432A;">*</span></label>
+                <input type="number" id="pesoAtual" th:field="*{pesoAtual}" step="0.1" placeholder="Ex: 74.5" th:required="${param.novo != null}" />
+                <span class="error-msg" th:if="${#fields.hasErrors('pesoAtual')}" th:errors="*{pesoAtual}"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="altura">Altura (m) <span th:if="${param.novo}" style="color: #B0432A;">*</span></label>
+                <input type="number" id="altura" th:field="*{altura}" step="0.01" placeholder="Ex: 1.78" th:required="${param.novo != null}" />
+                <span class="error-msg" th:if="${#fields.hasErrors('altura')}" th:errors="*{altura}"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="pesoMeta">Peso Meta / Alvo (kg) <span th:if="${param.novo}" style="color: #B0432A;">*</span></label>
+                <input type="number" id="pesoMeta" th:field="*{pesoMeta}" step="0.1" placeholder="Ex: 70.0" th:required="${param.novo != null}" />
+                <span class="error-msg" th:if="${#fields.hasErrors('pesoMeta')}" th:errors="*{pesoMeta}"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="metaCalorias">Meta de Calorias Diárias (kcal) <span th:if="${param.novo}" style="color: #B0432A;">*</span></label>
+                <input type="number" id="metaCalorias" th:field="*{metaCalorias}" step="50" placeholder="Ex: 2000" th:required="${param.novo != null}" />
+                <span class="error-msg" th:if="${#fields.hasErrors('metaCalorias')}" th:errors="*{metaCalorias}"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="metaAgua">Meta de Água Diária (ml) <span th:if="${param.novo}" style="color: #B0432A;">*</span></label>
+                <input type="number" id="metaAgua" th:field="*{metaAgua}" step="100" placeholder="Ex: 2500" th:required="${param.novo != null}" />
+                <span class="error-msg" th:if="${#fields.hasErrors('metaAgua')}" th:errors="*{metaAgua}"></span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">
+                <i data-lucide="check-circle"></i>
+                <span th:text="${param.novo != null} ? 'Concluir Cadastro e Entrar' : 'Salvar Alterações'">Salvar Alterações</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
