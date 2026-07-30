@@ -1,6 +1,6 @@
 # NutriFit
 
-## 📋 Descrição do Sistema
+##  Descrição do Sistema
 
 O **NutriFit** é uma aplicação web desenvolvida para auxiliar no gerenciamento de saúde, nutrição e bem-estar. O sistema permite que os usuários acompanhem informações importantes do dia a dia, como peso, IMC, consumo de água, calorias, treinos, agendamentos e refeições.
 
@@ -8,7 +8,7 @@ A aplicação possui uma interface intuitiva e organizada, com um Dashboard que 
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 ### Backend
 - Java 17
@@ -92,16 +92,6 @@ Configurações:
 - Navegação entre todas as telas utilizando Thymeleaf.
 - Validação de formulários no frontend e backend.
 - Persistência dos dados utilizando Spring Data JPA.
-
----
-
-## 🥗 Funcionalidade Extra
-
-A funcionalidade extra implementada foi o **Planejador Semanal de Refeições**.
-
-Ela está integrada à tela de **Refeições** e permite organizar as refeições da semana em uma grade dividida pelos dias da semana e pelos períodos do dia (café da manhã, almoço, lanche e jantar).
-
-Ao cadastrar uma refeição, o usuário pode definir em qual dia e período ela será adicionada. As refeições cadastradas aparecem automaticamente no planejamento semanal e também são consideradas no acompanhamento de calorias exibido no Dashboard.
 
 ---
 
